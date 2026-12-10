@@ -2,7 +2,7 @@
 // Demonstrates Apple's signature morphing toolbar + FAB fusion over JPEG photography (left)
 // and floating media/playback controls over a zero-asset Typst native linear gradient (right).
 
-#import "@local/liquid-glass:0.1.0": glass-box, glass-group, glass-rect, glass-circle, liquid-glass
+#import "@local/liquid-glass:0.1.0": glass-box, glass-group, glass-rect, glass-circle, liquid-glass, presets
 
 #set page(width: 600pt, height: 310pt, margin: 18pt, fill: rgb("#0f172a"))
 #set text(font: ("PingFang SC", "Helvetica Neue", "Libertinus Serif"), fill: rgb("#f8fafc"), size: 10pt)
@@ -81,25 +81,46 @@
         #v(-2pt)
         #text(size: 9pt, fill: rgb(255, 255, 255, 85%))[Typst Native Gradient · Zero External Assets]
       ]
-      // Floating compact playback control cluster (3-shape smin transport bar)
-      #place(bottom + center, dy: -20pt, glass-group(
-        width: 210pt,
-        height: 46pt,
-        merge-rate: 0.032,
-        blur: 3,
-        dispersion: 11,
-        dark-edge-factor: 70%,
-        shapes: (
-          glass-circle(x: 34pt, y: 23pt, radius: 18pt, inset: 0pt)[
-            #text(size: 9.5pt, weight: "bold", fill: white)[◀◀]
-          ],
-          glass-rect(x: 105pt, y: 23pt, width: 76pt, height: 38pt, radius: 100%, inset: 0pt)[
-            #text(size: 11pt, weight: "bold", fill: white)[▶  Play]
-          ],
-          glass-circle(x: 176pt, y: 23pt, radius: 18pt, inset: 0pt)[
-            #text(size: 9.5pt, weight: "bold", fill: white)[▶▶]
-          ],
-        ),
+      // Floating compact playback control cluster (separated crisp vector-clipped controls)
+      #place(bottom + center, dy: -22pt, stack(
+        dir: ltr,
+        spacing: 12pt,
+        liquid-glass(
+          preset: presets.control,
+          shape: "circle",
+          width: 36pt,
+          height: 36pt,
+          inset: 0pt,
+          blur: 3,
+          dispersion: 10,
+          tint: rgb(255, 255, 255, 16%),
+        )[
+          #align(center + horizon, text(size: 9.5pt, weight: "bold", fill: white)[◀◀])
+        ],
+        liquid-glass(
+          preset: presets.control,
+          width: 82pt,
+          height: 36pt,
+          radius: 100%,
+          inset: 0pt,
+          blur: 3,
+          dispersion: 10,
+          tint: rgb(255, 255, 255, 18%),
+        )[
+          #align(center + horizon, text(size: 10.5pt, weight: "bold", fill: white)[▶  Play])
+        ],
+        liquid-glass(
+          preset: presets.control,
+          shape: "circle",
+          width: 36pt,
+          height: 36pt,
+          inset: 0pt,
+          blur: 3,
+          dispersion: 10,
+          tint: rgb(255, 255, 255, 16%),
+        )[
+          #align(center + horizon, text(size: 9.5pt, weight: "bold", fill: white)[▶▶])
+        ],
       ))
     ]
     #v(5pt)

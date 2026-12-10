@@ -164,22 +164,24 @@
     let (r, g, b, _) = color-rgba(bg)
     u8(3) + f32(r) + f32(g) + f32(b)
   } else if type(bg) == gradient {
-    let stops = bg.stops()
+    // Sample 65 points through Typst's own `gradient.sample(t)` so Oklab / Oklch / HSL /
+    // linear-rgb / sharp / repeated color spaces match native Typst PDF shading identically!
+    let n = 65
     let stop-bytes = bytes(())
-    for s in stops {
-      let (r, g, b, _) = color-rgba(s.at(0))
-      let off = s.at(1) / 100%
+    for i in range(n) {
+      let off = i / float(n - 1)
+      let (r, g, b, _) = color-rgba(bg.sample(off * 100%))
       stop-bytes += f32(off) + f32(r) + f32(g) + f32(b)
     }
     if bg.kind() == gradient.linear {
       let ang = bg.angle().deg()
-      u8(4) + f32(ang) + u8(stops.len()) + stop-bytes
+      u8(4) + f32(ang) + u8(n) + stop-bytes
     } else if bg.kind() == gradient.radial {
       let ctr = bg.center()
       let cx = ctr.at(0) / 100%
       let cy = ctr.at(1) / 100%
       let rad = bg.radius() / 100%
-      u8(5) + f32(cx) + f32(cy) + f32(rad) + u8(stops.len()) + stop-bytes
+      u8(5) + f32(cx) + f32(cy) + f32(rad) + u8(n) + stop-bytes
     } else {
       panic("liquid-glass: unsupported gradient kind (use gradient.linear or gradient.radial)")
     }

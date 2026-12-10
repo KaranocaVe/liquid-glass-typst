@@ -7,7 +7,7 @@
 // Pass 1: typst compile --input lg-pass=bg examples/04-two-pass-text.typ examples/.lg-bg/page-{p}.png --ppi 144
 // Pass 2: typst compile --input lg-bg=".lg-bg/page-{p}.png" examples/04-two-pass-text.typ examples/04-two-pass-text.pdf
 
-#import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass, glass-group, glass-rect, glass-circle, presets
+#import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass, presets
 
 #set page(width: 440pt, height: 356pt, margin: (top: 52pt, bottom: 18pt, x: 24pt), fill: rgb("#fafaf9"))
 #set text(font: ("PingFang SC", "Helvetica Neue", "Libertinus Serif"), size: 9.8pt, fill: rgb("#1c1917"))
@@ -82,28 +82,43 @@ In Apple's Liquid Glass hierarchy, the content layer stays solid, crisp, and leg
   ],
 )
 
-// 3. Bottom floating reader toolbar dock hovering directly over the scrolling colorful figure strip
+// 3. Bottom floating reader toolbar dock + separated circular jump button
 #place(
   bottom + center,
-  dy: 6pt,
-  glass-group(
-    preset: presets.control,
-    width: 236pt,
-    height: 36pt,
-    merge-rate: 0.03,
-    blur: 4,
-    ref-thickness: 11.0,
-    ref-distance: 0.032,
-    dispersion: 9.0,
-    tint: rgb(255, 255, 255, 26%),
-    shapes: (
-      glass-rect(x: 94pt, y: 18pt, width: 170pt, height: 30pt, radius: 100%, inset: 0pt)[
+  dy: 4pt,
+  stack(
+    dir: ltr,
+    spacing: 10pt,
+    liquid-glass(
+      preset: presets.control,
+      width: 174pt,
+      height: 30pt,
+      radius: 100%,
+      inset: 0pt,
+      blur: 4,
+      ref-thickness: 10.0,
+      ref-distance: 0.03,
+      dispersion: 9.0,
+      tint: rgb(255, 255, 255, 26%),
+    )[
+      #align(center + horizon)[
         #set text(size: 8.4pt, weight: "semibold", fill: rgb("#0f172a"))
         #grid(columns: (auto, auto, auto, auto), column-gutter: 13pt, [TOC], [Aa], [p. 14 / 42], [Search])
-      ],
-      glass-circle(x: 208pt, y: 18pt, radius: 15pt, inset: 0pt)[
-        #text(size: 9.5pt, weight: "bold", fill: rgb("#0f172a"))[↗]
-      ],
-    ),
+      ]
+    ],
+    liquid-glass(
+      preset: presets.control,
+      shape: "circle",
+      width: 30pt,
+      height: 30pt,
+      inset: 0pt,
+      blur: 4,
+      ref-thickness: 10.0,
+      ref-distance: 0.03,
+      dispersion: 9.0,
+      tint: rgb(255, 255, 255, 26%),
+    )[
+      #align(center + horizon, text(size: 9.5pt, weight: "bold", fill: rgb("#0f172a"))[↗])
+    ],
   ),
 )

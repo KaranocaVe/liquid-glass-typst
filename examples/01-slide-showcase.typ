@@ -3,7 +3,7 @@
 // - Functional Layer (Liquid Glass): compact floating navigation bar, circular controls,
 //   callout chips, and bottom slide dock using `presets.control` (proportionally scaled bevel/shadow).
 
-#import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass, glass-group, glass-rect, glass-circle, presets
+#import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass, presets
 
 #set page(width: 640pt, height: 360pt, margin: 0pt)
 #set text(font: ("PingFang SC", "Helvetica Neue", "Libertinus Serif"), fill: rgb("#0f172a"))
@@ -73,16 +73,20 @@
   ],
 ))
 
-// --- FUNCTIONAL LAYER: Floating Bottom Toolbar Dock ---
-#place(bottom + center, dy: -16pt, glass-group(
-  preset: presets.control,
-  width: 256pt,
-  height: 40pt,
-  merge-rate: 0.032,
-  blur: 4,
-  tint: rgb(255, 255, 255, 14%),
-  shapes: (
-    glass-rect(x: 102pt, y: 20pt, width: 184pt, height: 34pt, radius: 100%, inset: 0pt)[
+// --- FUNCTIONAL LAYER: Floating Bottom Toolbar Dock + Separated Circular Action Button ---
+#place(bottom + center, dy: -18pt, stack(
+  dir: ltr,
+  spacing: 12pt,
+  liquid-glass(
+    preset: presets.control,
+    width: 186pt,
+    height: 34pt,
+    radius: 100%,
+    inset: 0pt,
+    blur: 4,
+    tint: rgb(255, 255, 255, 16%),
+  )[
+    #align(center + horizon)[
       #set text(size: 8.8pt, weight: "semibold", fill: white)
       #grid(
         columns: (auto, auto, auto),
@@ -92,9 +96,17 @@
         [03 / 12 · Refraction],
         [▶],
       )
-    ],
-    glass-circle(x: 224pt, y: 20pt, radius: 17pt, inset: 0pt)[
-      #text(size: 11pt, weight: "bold", fill: white)[+]
-    ],
-  ),
+    ]
+  ],
+  liquid-glass(
+    preset: presets.control,
+    shape: "circle",
+    width: 34pt,
+    height: 34pt,
+    inset: 0pt,
+    blur: 4,
+    tint: rgb(255, 255, 255, 16%),
+  )[
+    #align(center + horizon, text(size: 11.5pt, weight: "bold", fill: white)[+])
+  ],
 ))

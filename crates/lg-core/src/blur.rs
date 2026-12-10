@@ -72,6 +72,11 @@ pub fn blur_fast_3pass(src: &[f32], w: usize, h: usize, blur_radius: u32) -> (Ve
     if blur_radius <= 1 {
         return (src.to_vec(), w, h);
     }
+    // For small radii (2..=8), separable exact Gaussian is fast (< 17 taps) and avoids
+    // 3-pass box quantization jumps (where blur=2 and blur=3 otherwise collapse identically).
+    if blur_radius <= 8 {
+        return blur_exact_gaussian(src, w, h, blur_radius);
+    }
     let sigma = blur_radius as f32 / 3.0;
     let ds = if blur_radius > 24 && w >= 64 && h >= 64 { 2 } else { 1 };
     let (mut cur, bw, bh, eff_sigma) = if ds == 2 {

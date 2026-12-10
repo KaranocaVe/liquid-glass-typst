@@ -179,15 +179,15 @@ impl Backdrop {
             }
             BackdropSource::Solid(c) => *c,
             BackdropSource::LinearGradient { angle_deg, stops } => {
-                // Typst/CSS angle convention: 0deg = left->right, 90deg = top->bottom
+                // Exact Typst bounding-box linear gradient projection in aspect-corrected coordinates:
+                // 0deg = left->right, 90deg = top->bottom.
                 let rad = angle_deg * PI / 180.0;
                 let dx = rad.cos();
                 let dy = rad.sin();
-                // Map top-down (u, 1-v) centered at (0.5, 0.5)
-                let x = u_in - 0.5;
+                let x = (u_in - 0.5) * canvas_aspect;
                 let y = (1.0 - v_in) - 0.5;
                 let proj = x * dx + y * dy;
-                let max_proj = 0.5 * (dx.abs() + dy.abs()).max(1e-5);
+                let max_proj = 0.5 * (canvas_aspect * dx.abs() + dy.abs()).max(1e-5);
                 let t = (0.5 + proj / (2.0 * max_proj)).clamp(0.0, 1.0);
                 eval_stops(stops, t)
             }
