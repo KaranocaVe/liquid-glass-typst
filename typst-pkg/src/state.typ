@@ -42,32 +42,35 @@
   } else if type(background) == color or type(background) == gradient {
     rect(width: width, height: height, fill: background, stroke: none)
   } else if background == "grid" {
-    // 20pt checkerboard matching liquid-glass-studio bgType=0
-    let pat = tiling(size: (40pt, 40pt))[
+    // 20pt checkerboard matching liquid-glass-studio bgType=0 (bottom-up origin)
+    let pat = tiling(size: (40pt, 40pt), relative: "self")[
       #place(rect(width: 40pt, height: 40pt, fill: white, stroke: none))
-      #place(dx: 0pt, dy: 0pt, rect(width: 20pt, height: 20pt, fill: luma(191), stroke: none))
-      #place(dx: 20pt, dy: 20pt, rect(width: 20pt, height: 20pt, fill: luma(191), stroke: none))
+      #place(dx: 20pt, dy: 0pt, rect(width: 20pt, height: 20pt, fill: luma(191), stroke: none))
+      #place(dx: 0pt, dy: 20pt, rect(width: 20pt, height: 20pt, fill: luma(191), stroke: none))
     ]
-    rect(width: width, height: height, fill: pat, stroke: none)
+    scale(y: -100%, reflow: true, rect(width: width, height: height, fill: pat, stroke: none))
   } else if background == "half" {
     box(width: width, height: height)[
       #place(top + left, rect(width: 100%, height: 50%, fill: luma(230), stroke: none))
       #place(bottom + left, rect(width: 100%, height: 50%, fill: luma(77), stroke: none))
     ]
   } else if background == "bars" {
-    let hbars = tiling(size: (20pt, 20pt))[
-      #place(rect(width: 20pt, height: 10pt, fill: white, stroke: none))
-      #place(dy: 10pt, rect(width: 20pt, height: 10pt, fill: black, stroke: none))
+    // 10pt stripes matching liquid-glass-studio bgType=1 (bottom-up global origin: 0..10 black, 10..20 white)
+    let hbars = tiling(size: (20pt, 20pt), relative: "self")[
+      #place(rect(width: 20pt, height: 10pt, fill: black, stroke: none))
+      #place(dy: 10pt, rect(width: 20pt, height: 10pt, fill: white, stroke: none))
     ]
-    let vbars = tiling(size: (20pt, 20pt))[
-      #place(rect(width: 10pt, height: 20pt, fill: white, stroke: none))
-      #place(dx: 10pt, rect(width: 10pt, height: 20pt, fill: black, stroke: none))
+    let vbars = tiling(size: (20pt, 20pt), relative: "self")[
+      #place(rect(width: 10pt, height: 20pt, fill: black, stroke: none))
+      #place(dx: 10pt, rect(width: 10pt, height: 20pt, fill: white, stroke: none))
     ]
-    box(width: width, height: height)[
-      #place(top + left, rect(width: 50%, height: 50%, fill: hbars, stroke: none))
+    box(width: width, height: height, clip: true)[
+      #place(top + left, scale(y: -100%, reflow: true, rect(width: width, height: height, fill: hbars, stroke: none)))
+      #place(bottom + right, box(width: 50%, height: 50%, clip: true)[
+        #place(top + left, dx: -100%, rect(width: 200%, height: 100%, fill: vbars, stroke: none))
+      ])
       #place(top + right, rect(width: 50%, height: 50%, fill: white, stroke: none))
       #place(bottom + left, rect(width: 50%, height: 50%, fill: black, stroke: none))
-      #place(bottom + right, rect(width: 50%, height: 50%, fill: vbars, stroke: none))
     ]
   } else {
     none

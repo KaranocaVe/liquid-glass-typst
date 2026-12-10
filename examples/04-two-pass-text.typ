@@ -7,7 +7,7 @@
 // Pass 1: typst compile --input lg-pass=bg examples/04-two-pass-text.typ examples/.lg-bg/page-{p}.png --ppi 144
 // Pass 2: typst compile --input lg-bg=".lg-bg/page-{p}.png" examples/04-two-pass-text.typ examples/04-two-pass-text.pdf
 
-#import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass, glass-group, glass-rect, glass-circle
+#import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass, glass-group, glass-rect, glass-circle, presets
 
 #set page(width: 440pt, height: 356pt, margin: (top: 52pt, bottom: 18pt, x: 24pt), fill: rgb("#fafaf9"))
 #set text(font: ("PingFang SC", "Helvetica Neue", "Libertinus Serif"), size: 9.8pt, fill: rgb("#1c1917"))
@@ -48,52 +48,54 @@ In Apple's Liquid Glass hierarchy, the content layer stays solid, crisp, and leg
 
 // --- FUNCTIONAL LAYER (2-Pass refracting live Typst page content underneath!) ---
 
-// 1. Top floating section/header bar pill
+// 1. Top floating section/header bar pill (`presets.control`: scaled bevel, clean light glass)
 #place(
   top + center,
   dy: -36pt,
   liquid-glass(
+    preset: presets.control,
     radius: 100%,
     inset: (x: 16pt, y: 5.5pt),
-    blur: 3,
-    dispersion: 7,
-    tint: rgb(255, 255, 255, 18%),
   )[
     #text(size: 8.4pt, weight: "semibold", fill: rgb("#0f172a"))[§ 2.4 Optical Refraction  ·  2-Pass Live Page Layer]
   ],
 )
 
-// 2. Small floating circular optical loupe overlapping the corner of the table
+// 2. Small floating circular optical loupe peeking over the corner of the table (stronger clear lensing)
 #place(
   top + right,
   dx: -10pt,
   dy: 112pt,
   liquid-glass(
+    preset: presets.control,
     shape: "circle",
     width: 54pt,
     height: 54pt,
     inset: 0pt,
     blur: 1,
-    dispersion: 12,
-    ref-distance: 0.055,
-    dark-edge-factor: 65%,
+    ref-thickness: 14.0,
+    ref-distance: 0.04,
+    dispersion: 10.0,
+    tint: rgb(255, 255, 255, 6%),
   )[
     #align(center + horizon, text(size: 9pt, weight: "bold", fill: rgb("#0f172a"))[$n = 1.4$])
   ],
 )
 
-// 3. Bottom floating reader toolbar dock hovering directly over the scrolling lower content!
+// 3. Bottom floating reader toolbar dock hovering directly over the scrolling colorful figure strip
 #place(
   bottom + center,
   dy: 6pt,
   glass-group(
+    preset: presets.control,
     width: 236pt,
     height: 36pt,
     merge-rate: 0.03,
     blur: 4,
-    dispersion: 10,
-    tint: rgb(255, 255, 255, 22%),
-    dark-edge-factor: 65%,
+    ref-thickness: 11.0,
+    ref-distance: 0.032,
+    dispersion: 9.0,
+    tint: rgb(255, 255, 255, 26%),
     shapes: (
       glass-rect(x: 94pt, y: 18pt, width: 170pt, height: 30pt, radius: 100%, inset: 0pt)[
         #set text(size: 8.4pt, weight: "semibold", fill: rgb("#0f172a"))

@@ -1,7 +1,7 @@
 // Example 01: Editorial Presentation Slide following Apple Liquid Glass HIG:
 // - Content Layer: full-bleed wallpaper + bare crisp vector typography & math directly on the canvas.
 // - Functional Layer (Liquid Glass): compact floating navigation bar, circular controls,
-//   callout chips, and bottom slide dock hovering *above* the content layer.
+//   callout chips, and bottom slide dock using `presets.control` (proportionally scaled bevel/shadow).
 
 #import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass, glass-group, glass-rect, glass-circle, presets
 
@@ -32,10 +32,9 @@
 
 // --- FUNCTIONAL LAYER: Floating Top Segmented Navigation Pill + Circular Action Button ---
 #place(top + left, dx: 44pt, dy: 24pt, liquid-glass(
+  preset: presets.control,
   radius: 100%,
   inset: (x: 16pt, y: 7pt),
-  blur: 4,
-  tint: rgb(255, 255, 255, 14%),
 )[
   #set text(size: 8.8pt, fill: rgb("#0f172a"))
   #grid(
@@ -50,40 +49,38 @@
 ])
 
 #place(top + right, dx: -44pt, dy: 24pt, liquid-glass(
+  preset: presets.control,
   shape: "circle",
   width: 28pt,
   height: 28pt,
   inset: 0pt,
-  blur: 3,
-  tint: rgb(255, 255, 255, 14%),
 )[
   #align(center + horizon, text(size: 11pt, weight: "bold", fill: rgb("#0f172a"))[↗])
 ])
 
-// --- FUNCTIONAL LAYER: Compact Parameter Indicator Chips (short tokens, never paragraphs) ---
-#place(bottom + left, dx: 44pt, dy: -76pt, stack(
+// --- FUNCTIONAL LAYER: Compact Parameter Indicator Chips ---
+#place(bottom + left, dx: 44pt, dy: -74pt, stack(
   dir: ltr,
   spacing: 10pt,
-  liquid-glass(radius: 100%, inset: (x: 13pt, y: 6pt), blur: 2, dispersion: 9)[
+  liquid-glass(preset: presets.control, radius: 100%, inset: (x: 13pt, y: 6pt), blur: 2, tint: rgb(255, 255, 255, 14%))[
     #text(size: 8.6pt, weight: "semibold", fill: white)[$n = 1.40$]
   ],
-  liquid-glass(radius: 100%, inset: (x: 13pt, y: 6pt), blur: 2, dispersion: 9)[
+  liquid-glass(preset: presets.control, radius: 100%, inset: (x: 13pt, y: 6pt), blur: 2, tint: rgb(255, 255, 255, 14%))[
     #text(size: 8.6pt, weight: "semibold", fill: white)[$G^2$ Curvature]
   ],
-  liquid-glass(radius: 100%, inset: (x: 13pt, y: 6pt), blur: 2, dispersion: 9)[
+  liquid-glass(preset: presets.control, radius: 100%, inset: (x: 13pt, y: 6pt), blur: 2, tint: rgb(255, 255, 255, 14%))[
     #text(size: 8.6pt, weight: "semibold", fill: white)[CIE LCH Glare]
   ],
 ))
 
-// --- FUNCTIONAL LAYER: Floating Bottom Toolbar Dock (fused pill + circular button via smin) ---
+// --- FUNCTIONAL LAYER: Floating Bottom Toolbar Dock ---
 #place(bottom + center, dy: -16pt, glass-group(
+  preset: presets.control,
   width: 256pt,
   height: 40pt,
   merge-rate: 0.032,
   blur: 4,
-  dispersion: 8,
-  tint: rgb(255, 255, 255, 10%),
-  dark-edge-factor: 65%,
+  tint: rgb(255, 255, 255, 14%),
   shapes: (
     glass-rect(x: 102pt, y: 20pt, width: 184pt, height: 34pt, radius: 100%, inset: 0pt)[
       #set text(size: 8.8pt, weight: "semibold", fill: white)

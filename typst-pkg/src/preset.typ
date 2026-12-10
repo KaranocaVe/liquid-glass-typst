@@ -83,6 +83,28 @@
     dark-edge-factor: 38%,
     shadow-factor: 12%,
   ),
+  // Proportionally scaled optics for compact Apple HIG UI chrome (24-44pt pills, toolbars, circular buttons).
+  control: (
+    blur: 3,
+    blur-edge: true,
+    ref-thickness: 9.0,
+    ref-distance: 0.025,
+    ref-factor: 1.38,
+    dispersion: 7.0,
+    tint: rgb(255, 255, 255, 16%),
+    fresnel-range: 18.0,
+    fresnel-factor: 28%,
+    glare-angle: -35deg,
+    glare-range: 18.0,
+    glare-factor: 85%,
+    dark-edge-width: 0.65,
+    dark-edge-factor: 24%,
+    dark-edge-range: 42%,
+    dark-edge-fade: 70%,
+    shadow-expand: 16.0,
+    shadow-factor: 10%,
+    shadow-offset: (0pt, 4pt),
+  ),
 )
 
 /// Normalize either a Typst preset dictionary OR a raw JSON dictionary exported by

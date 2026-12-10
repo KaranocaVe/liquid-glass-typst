@@ -35,7 +35,7 @@ Following Apple's Liquid Glass design hierarchy, keep body content directly on t
 - `glass-box(width, height, radius, inset, background, fit, ppi, body)` — Scoped container backdrop for embedding glass cards inside ordinary pages.
 - `liquid-glass(..optical-params, preset, ppi, edge, html-mode, body)` — Auto-sizing or fixed-size glass card/pill/lens with vector foreground.
 - `glass-group(width, height, shapes, merge-rate, ..optical-params)` + `glass-rect` / `glass-circle` — Smooth polynomial union (`smin`) liquid fusion across multiple shapes.
-- `presets` — Built-in styles (`clear`, `frosted`, `dark-ios27`, `subtle`); also accepts `json("liquid-glass-preset.json")` directly.
+- `presets` — Built-in styles (`clear`, `control`, `frosted`, `dark-ios27`, `subtle`); also accepts `json("liquid-glass-preset.json")` directly.
 
 ## Source & Reproducible WASM Build
 
