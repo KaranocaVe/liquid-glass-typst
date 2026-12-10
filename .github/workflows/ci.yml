@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  rust-and-wasm:
+    name: Rust Tests & WASM Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install wasm32 target
+        run: rustup target add wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Run unit tests
+        run: cargo test --locked
+
+      - name: Build WASM plugin (release)
+        run: cargo build -p lg-wasm --target wasm32-unknown-unknown --release --locked
+
+      - name: Check packaged WASM artifact exists
+        run: test -s typst-pkg/assets/liquid-glass.wasm
+
+  typst-package-check:
+    name: Typst Package Check & Examples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run official typst/package-check
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}/typst-pkg:/data" \
+            ghcr.io/typst/package-check:0.7.0 check
+
+      - name: Install Typst
+        uses: typst-community/setup-typst@v5
+        with:
+          typst-version: latest
+
+      - name: Install local package & smoke-compile examples
+        run: |
+          ./scripts/install-local.sh
+          typst compile --pdf-standard a-2b,ua-1 examples/01-slide-showcase.typ /tmp/01-slide-showcase.pdf
+          typst compile examples/02-smin-blob.typ /tmp/02-smin-blob.pdf
+          typst compile examples/03-preset-import.typ /tmp/03-preset-import.pdf
+          typst compile examples/05-fallback-and-html.typ /tmp/05-fallback-and-html.pdf
+          typst compile --features html --format html examples/05-fallback-and-html.typ /tmp/05-fallback-and-html.html
+
+  conventional-commits:
+    name: Conventional Commit PR Title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
