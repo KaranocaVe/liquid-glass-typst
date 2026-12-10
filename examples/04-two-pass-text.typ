@@ -1,22 +1,23 @@
-// Tier 2: Pure-official-Typst 2-Pass mode for refracting ARBITRARY Typst content (text, math, tables)!
+// Example 04 (Tier 2): Pure-official-Typst 2-Pass Real Page Refraction
+// Follows Apple Liquid Glass HIG strictly:
+// - Content Layer: clean, readable academic typography, equations, and data table.
+// - Functional Layer: floating top section pill, circular optical loupe peeking over
+//   table gridlines, and a bottom floating reader toolbar hovering above scrolling body text!
 //
-// Pass 1 (capture real page backdrop with glass hidden, preserving exact layout):
-//   typst compile --input lg-pass=bg examples/04-two-pass-text.typ examples/.lg-bg/page-{p}.png --ppi 144
-// Pass 2 (composite refracted glass over the real captured page + sharp vector foreground):
-//   typst compile --input lg-bg=".lg-bg/page-{p}.png" examples/04-two-pass-text.typ examples/04-two-pass-text.pdf
+// Pass 1: typst compile --input lg-pass=bg examples/04-two-pass-text.typ examples/.lg-bg/page-{p}.png --ppi 144
+// Pass 2: typst compile --input lg-bg=".lg-bg/page-{p}.png" examples/04-two-pass-text.typ examples/04-two-pass-text.pdf
 
-#import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass, presets
+#import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass, glass-group, glass-rect, glass-circle
 
-#set page(width: 440pt, height: 340pt, margin: 24pt, fill: rgb("#fafaf9"))
-#set text(font: ("PingFang SC", "Helvetica Neue", "Libertinus Serif"), size: 10pt, fill: rgb("#1c1917"))
+#set page(width: 440pt, height: 356pt, margin: (top: 52pt, bottom: 18pt, x: 24pt), fill: rgb("#fafaf9"))
+#set text(font: ("PingFang SC", "Helvetica Neue", "Libertinus Serif"), size: 9.8pt, fill: rgb("#1c1917"))
 
-// Pass lexical `read` closure so the package can load Pass-1 PNGs relative to this document!
 #show: glass-canvas(
   ppi: 144,
   loader: path => read(path, encoding: none),
 )
 
-// Rich native Typst background content: heading, dense typography, math, colored table!
+// --- CONTENT LAYER: Real Typst typography, math, table, and scrolling lower content ---
 = Optical Refraction in Digital Publishing
 
 When a light ray crosses an interface between air ($n_1 approx 1.0$) and curved glass ($n_2 approx 1.4$), its angle bends according to Snell's Law:
@@ -37,29 +38,70 @@ $ n_1 sin theta_i = n_2 sin theta_t, quad Delta x prop -nabla d(x, y) dot tan(th
   [Blue ($B$)], [$1.02 n$], [Inner cool fringe],
 )
 
-#v(4pt)
-Even complex Typst paragraphs, mathematical formulas, and styled tables behind the floating lens below are refracted and dispersed directly inside the compiled PDF.
+#v(5pt)
+In Apple's Liquid Glass hierarchy, the content layer stays solid, crisp, and legible while compact floating navigation bars, page controls, and optical markers hover above it—subtly refracting lines of text, rules, and color bands as content scrolls beneath the functional chrome layer.
 
-// Floating Liquid Glass lens placed directly OVER the native Typst text & table!
+#v(4pt)
+#rect(width: 100%, height: 22pt, radius: 5pt, fill: gradient.linear(rgb("#0284c7"), rgb("#6366f1"), rgb("#ec4899")), inset: (x: 10pt, y: 5pt))[
+  #text(size: 8.6pt, fill: white, weight: "semibold")[Figure 2.4 · Spectral dispersion profile across $n_R = 0.98n, n_G = 1.00n, n_B = 1.02n$]
+]
+
+// --- FUNCTIONAL LAYER (2-Pass refracting live Typst page content underneath!) ---
+
+// 1. Top floating section/header bar pill
 #place(
-  top + left,
-  dx: 78pt,
-  dy: 96pt,
+  top + center,
+  dy: -36pt,
   liquid-glass(
-    width: 240pt,
-    height: 112pt,
-    inset: 14pt,
-    preset: presets.clear,
-    radius: 40%,
-    blur: 4,
-    dispersion: 11,
-    tint: rgb(255, 255, 255, 10%),
+    radius: 100%,
+    inset: (x: 16pt, y: 5.5pt),
+    blur: 3,
+    dispersion: 7,
+    tint: rgb(255, 255, 255, 18%),
+  )[
+    #text(size: 8.4pt, weight: "semibold", fill: rgb("#0f172a"))[§ 2.4 Optical Refraction  ·  2-Pass Live Page Layer]
+  ],
+)
+
+// 2. Small floating circular optical loupe overlapping the corner of the table
+#place(
+  top + right,
+  dx: -10pt,
+  dy: 112pt,
+  liquid-glass(
+    shape: "circle",
+    width: 54pt,
+    height: 54pt,
+    inset: 0pt,
+    blur: 1,
+    dispersion: 12,
+    ref-distance: 0.055,
     dark-edge-factor: 65%,
   )[
-    #align(center + horizon)[
-      #text(size: 13pt, weight: "bold", fill: rgb("#0f172a"))[2-Pass Real Page Refraction]
-      #v(3pt)
-      #text(size: 8.8pt, fill: rgb("#334155"))[底层正文、公式与表格均被真实折射与色散]
-    ]
+    #align(center + horizon, text(size: 9pt, weight: "bold", fill: rgb("#0f172a"))[$n = 1.4$])
   ],
+)
+
+// 3. Bottom floating reader toolbar dock hovering directly over the scrolling lower content!
+#place(
+  bottom + center,
+  dy: 6pt,
+  glass-group(
+    width: 236pt,
+    height: 36pt,
+    merge-rate: 0.03,
+    blur: 4,
+    dispersion: 10,
+    tint: rgb(255, 255, 255, 22%),
+    dark-edge-factor: 65%,
+    shapes: (
+      glass-rect(x: 94pt, y: 18pt, width: 170pt, height: 30pt, radius: 100%, inset: 0pt)[
+        #set text(size: 8.4pt, weight: "semibold", fill: rgb("#0f172a"))
+        #grid(columns: (auto, auto, auto, auto), column-gutter: 13pt, [TOC], [Aa], [p. 14 / 42], [Search])
+      ],
+      glass-circle(x: 208pt, y: 18pt, radius: 15pt, inset: 0pt)[
+        #text(size: 9.5pt, weight: "bold", fill: rgb("#0f172a"))[↗]
+      ],
+    ),
+  ),
 )

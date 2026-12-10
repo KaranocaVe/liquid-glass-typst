@@ -261,10 +261,20 @@
     if tgt == "html" and html-mode == "css" {
       let (tr, tg, tb, ta) = color-rgba(style.tint)
       let bg-css = "rgba(" + str(calc.round(tr * 255)) + "," + str(calc.round(tg * 255)) + "," + str(calc.round(tb * 255)) + "," + str(calc.round(calc.max(ta, 0.14) * 100) / 100.0) + ")"
-      let rad-css = if type(style.radius) == length { str(style.radius.pt()) + "pt" } else { "20pt" }
+      let rad-css = if type(style.radius) == length { str(style.radius.pt()) + "pt" } else if type(style.radius) == ratio and style.radius >= 50% { "9999px" } else { "20pt" }
       let blur-css = str(calc.max(2, calc.round(float(style.blur) * 0.8))) + "px"
+      let pad-css = if type(inset) == dictionary {
+        let rest = inset.at("rest", default: 0pt)
+        let py-t = to-pt(inset.at("top", default: inset.at("y", default: rest)))
+        let px-r = to-pt(inset.at("right", default: inset.at("x", default: rest)))
+        let py-b = to-pt(inset.at("bottom", default: inset.at("y", default: rest)))
+        let px-l = to-pt(inset.at("left", default: inset.at("x", default: rest)))
+        str(py-t) + "pt " + str(px-r) + "pt " + str(py-b) + "pt " + str(px-l) + "pt"
+      } else {
+        str(to-pt(inset)) + "pt"
+      }
       let css = (
-        "display:inline-block;padding:" + str(to-pt(inset)) + "pt;"
+        "display:inline-block;padding:" + pad-css + ";"
         + "border-radius:" + rad-css + ";"
         + "background:" + bg-css + ";"
         + "backdrop-filter:blur(" + blur-css + ") saturate(160%);"

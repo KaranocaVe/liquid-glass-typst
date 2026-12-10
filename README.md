@@ -6,13 +6,15 @@ Ported from the exact optical model of [`liquid-glass-studio`](https://github.co
 
 ## Previews (Compiled directly by Typst 0.15.1 → PDF)
 
-| 16:9 Slide (WebP Backdrop + Vector Math) | Multi-Shape `smin` Fusion & Native Gradient |
+| Slide Chrome (Floating Nav + Dock) | Morphing `smin` Toolbar & Native Gradient |
 | :---: | :---: |
 | ![Slide Showcase](docs/previews/01-slide-showcase.png) | ![smin Fusion](docs/previews/02-smin-blob.png) |
 
-| Built-in & Studio JSON Presets | 2-Pass Real Typst Text/Table Refraction |
+| Optical Preset & Studio JSON Specimen | 2-Pass Floating Controls Over Live Content |
 | :---: | :---: |
 | ![Presets](docs/previews/03-preset-import.png) | ![2-Pass Text Refraction](docs/previews/04-two-pass-text.png) |
+
+> **Design Note (Apple Liquid Glass HIG)**: Liquid Glass belongs on the **floating functional/navigation layer** — compact navigation pills, slide/page toolbars, section badges, circular action buttons, and optical callout chips hovering *above* the content layer. Keep body paragraphs, equations, and tables directly in the content layer rather than wrapping large blocks of text inside glass containers.
 
 ## Features
 
@@ -43,7 +45,7 @@ cd liquid-glass-typst
 ### Basic Usage (Single-Pass)
 
 ```typst
-#import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass, presets
+#import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass
 
 #set page(width: 640pt, height: 360pt, margin: 0pt)
 #show: glass-canvas(
@@ -52,28 +54,32 @@ cd liquid-glass-typst
   ppi: 144, // override for print with: typst compile --input lg-ppi=300
 )
 
-#place(center + horizon, liquid-glass(
-  width: 340pt,
-  inset: 18pt,
-  preset: presets.frosted,
-  radius: 32%,
+// Content layer: crisp vector title & math directly on the canvas
+#place(top + left, dx: 44pt, dy: 90pt)[
+  = Liquid Glass Optics
+  $ n_1 sin theta_i = n_2 sin theta_t $
+]
+
+// Functional layer: compact floating Liquid Glass navigation pill (`blur: 1` default)
+#place(bottom + center, dy: -20pt, liquid-glass(
+  radius: 100%,
+  inset: (x: 18pt, y: 7pt),
 )[
-  = Crisp Vector Title
-  Refracted glass behind, selectable Typst text & math $n_1 sin theta_i = n_2 sin theta_t$ on top.
+  ◀   03 / 12 · Refraction   ▶
 ])
 ```
 
-### Multi-Shape Liquid Fusion (`#glass-group`)
+### Morphing Floating Toolbar (`#glass-group` + `smin`)
 
 ```typst
 #import "@local/liquid-glass:0.1.0": glass-box, glass-group, glass-rect, glass-circle
 
-#glass-box(width: 320pt, height: 220pt, radius: 12pt, background: read("bg.jpg", encoding: none))[
-  #align(center + horizon, glass-group(
-    width: 245pt, height: 170pt, merge-rate: 0.06,
+#glass-box(width: 280pt, height: 220pt, radius: 14pt, background: read("photo.jpg", encoding: none))[
+  #place(bottom + center, dy: -16pt, glass-group(
+    width: 236pt, height: 44pt, merge-rate: 0.036, blur: 2,
     shapes: (
-      glass-circle(x: 78pt, y: 88pt, radius: 52pt)[$s_"min"$],
-      glass-rect(x: 158pt, y: 84pt, width: 136pt, height: 96pt, radius: 48%)[Fusion],
+      glass-rect(x: 92pt, y: 22pt, width: 168pt, height: 36pt, radius: 100%, inset: 0pt)[Photos · Albums · Map],
+      glass-circle(x: 204pt, y: 22pt, radius: 18pt, inset: 0pt)[+],
     ),
   ))
 ]

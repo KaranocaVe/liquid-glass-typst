@@ -4,8 +4,10 @@ High-fidelity Apple Liquid Glass optical renderer for **Typst** — 100% self-co
 
 ## Quick Example
 
+Following Apple's Liquid Glass design hierarchy, keep body content directly on the content layer and use `liquid-glass` for compact floating navigation pills, toolbars, badges, and controls hovering above it:
+
 ```typst
-#import "@preview/liquid-glass:0.1.0": glass-canvas, liquid-glass, presets
+#import "@preview/liquid-glass:0.1.0": glass-canvas, liquid-glass
 
 #set page(width: 640pt, height: 360pt, margin: 0pt)
 #show: glass-canvas(
@@ -14,14 +16,16 @@ High-fidelity Apple Liquid Glass optical renderer for **Typst** — 100% self-co
   ppi: 144,
 )
 
-#place(center + horizon, liquid-glass(
-  width: 340pt,
-  inset: 18pt,
-  preset: presets.frosted,
-  radius: 32%,
-)[
+#place(top + left, dx: 44pt, dy: 90pt)[
   = Liquid Glass in Typst
-  Native vector text and math $n_1 sin theta_i = n_2 sin theta_t$ over refracted glass.
+  $ n_1 sin theta_i = n_2 sin theta_t $
+]
+
+#place(bottom + center, dy: -20pt, liquid-glass(
+  radius: 100%,
+  inset: (x: 18pt, y: 7pt),
+)[
+  ◀   03 / 12 · Refraction   ▶
 ])
 ```
 

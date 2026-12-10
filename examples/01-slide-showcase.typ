@@ -1,4 +1,9 @@
-#import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass, presets
+// Example 01: Editorial Presentation Slide following Apple Liquid Glass HIG:
+// - Content Layer: full-bleed wallpaper + bare crisp vector typography & math directly on the canvas.
+// - Functional Layer (Liquid Glass): compact floating navigation bar, circular controls,
+//   callout chips, and bottom slide dock hovering *above* the content layer.
+
+#import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass, glass-group, glass-rect, glass-circle, presets
 
 #set page(width: 640pt, height: 360pt, margin: 0pt)
 #set text(font: ("PingFang SC", "Helvetica Neue", "Libertinus Serif"), fill: rgb("#0f172a"))
@@ -10,70 +15,89 @@
   ppi: 144,
 )
 
-// Top centered auto-sized pill
-#place(top + center, dy: 20pt, liquid-glass(
-  preset: presets.frosted,
+// --- CONTENT LAYER (direct typography & math on canvas, NEVER wrapped in big glass boxes) ---
+#place(top + left, dx: 44pt, dy: 82pt, block(width: 440pt)[
+  #text(size: 9pt, weight: "semibold", tracking: 0.12em, fill: rgb("#1e293b"))[OPTICAL MATERIALS · TYPST 0.15]
+  #v(4pt)
+  #text(size: 32pt, weight: "bold", fill: rgb("#0f172a"))[Liquid Glass Optics]
+  #v(4pt)
+  #text(size: 12pt, fill: rgb("#1e293b"))[
+    折射、色散与 $G^2$ 连续曲率，悬浮于内容层之上的轻盈功能层。
+  ]
+  #v(14pt)
+  #text(size: 13pt, fill: rgb("#0f172a"))[
+    $ n_1 sin theta_i = n_2 sin theta_t, quad Delta x prop -nabla d(x, y) dot tan(theta_t - theta_i) $
+  ]
+])
+
+// --- FUNCTIONAL LAYER: Floating Top Segmented Navigation Pill + Circular Action Button ---
+#place(top + left, dx: 44pt, dy: 24pt, liquid-glass(
   radius: 100%,
-  inset: (x: 20pt, y: 8pt),
-  blur: 12,
+  inset: (x: 16pt, y: 7pt),
+  blur: 4,
+  tint: rgb(255, 255, 255, 14%),
 )[
-  #text(size: 10pt, weight: "semibold")[Liquid Glass × Typst 0.15  ·  Pure WASM + PDF Vector Foreground]
+  #set text(size: 8.8pt, fill: rgb("#0f172a"))
+  #grid(
+    columns: (auto, auto, auto, auto),
+    column-gutter: 14pt,
+    align: horizon,
+    text(weight: "bold")[Optics],
+    text(fill: rgb("#334155"))[Geometry],
+    text(fill: rgb("#334155"))[Fusion],
+    text(fill: rgb("#334155"))[PDF/UA],
+  )
 ])
 
-// Left hero glass card
-#place(top + left, dx: 32pt, dy: 76pt, liquid-glass(
-  width: 356pt,
-  height: 250pt,
-  inset: 18pt,
-  preset: presets.frosted,
-  radius: 28%,
+#place(top + right, dx: -44pt, dy: 24pt, liquid-glass(
+  shape: "circle",
+  width: 28pt,
+  height: 28pt,
+  inset: 0pt,
+  blur: 3,
+  tint: rgb(255, 255, 255, 14%),
+)[
+  #align(center + horizon, text(size: 11pt, weight: "bold", fill: rgb("#0f172a"))[↗])
+])
+
+// --- FUNCTIONAL LAYER: Compact Parameter Indicator Chips (short tokens, never paragraphs) ---
+#place(bottom + left, dx: 44pt, dy: -76pt, stack(
+  dir: ltr,
+  spacing: 10pt,
+  liquid-glass(radius: 100%, inset: (x: 13pt, y: 6pt), blur: 2, dispersion: 9)[
+    #text(size: 8.6pt, weight: "semibold", fill: white)[$n = 1.40$]
+  ],
+  liquid-glass(radius: 100%, inset: (x: 13pt, y: 6pt), blur: 2, dispersion: 9)[
+    #text(size: 8.6pt, weight: "semibold", fill: white)[$G^2$ Curvature]
+  ],
+  liquid-glass(radius: 100%, inset: (x: 13pt, y: 6pt), blur: 2, dispersion: 9)[
+    #text(size: 8.6pt, weight: "semibold", fill: white)[CIE LCH Glare]
+  ],
+))
+
+// --- FUNCTIONAL LAYER: Floating Bottom Toolbar Dock (fused pill + circular button via smin) ---
+#place(bottom + center, dy: -16pt, glass-group(
+  width: 256pt,
+  height: 40pt,
+  merge-rate: 0.032,
+  blur: 4,
   dispersion: 8,
-  dark-edge-factor: 58%,
-)[
-  #text(size: 20pt, weight: "bold")[液态玻璃排版引擎]
-  #v(2pt)
-  #text(size: 9.8pt, fill: rgb("#1e293b"))[单遍 `typst compile` 生成高兼容 PDF，所有文字与数学公式保持无限缩放矢量：]
-  #v(8pt)
-  $ theta_t = arcsin(1/n sin theta_i), quad "edgeFactor" = -tan(theta_t - theta_i) $
-  #v(6pt)
-  #set text(size: 9.2pt, fill: rgb("#1e293b"))
-  - *精确 $G^2$ 连续圆角*：三次 Bézier 过渡曲线 + PDF 矢量裁切框
-  - *CIE LCH 感知高光*：折射边缘彩虹色散与 iOS 27 轮廓暗边
-  - *零依赖闭包运行*：支持 PNG / JPEG / WebP 与 `plugin.transition` 快照复用
-])
-
-// Right top card
-#place(top + left, dx: 410pt, dy: 76pt, liquid-glass(
-  width: 198pt,
-  height: 114pt,
-  inset: 14pt,
-  preset: presets.dark-ios27,
-  radius: 42%,
-  blur: 10,
-)[
-  #text(size: 8.5pt, weight: "semibold", fill: rgb("#334155"))[边缘锐度策略]
-  #v(-2pt)
-  #text(size: 19pt, weight: "bold")[PDF 矢量裁切]
-  #v(-1pt)
-  #par(leading: 0.5em, text(size: 8.4pt, fill: rgb("#1e293b"))[
-    144 PPI 光学光栅 + 矢量 $G^2$ 路径 \ 兼顾速度与印刷级边缘清晰度
-  ])
-])
-
-// Right bottom card
-#place(top + left, dx: 410pt, dy: 212pt, liquid-glass(
-  width: 198pt,
-  height: 114pt,
-  inset: 14pt,
-  preset: presets.subtle,
-  radius: 42%,
-  blur: 22,
-)[
-  #text(size: 8.5pt, weight: "semibold", fill: rgb("#334155"))[发行合规标准]
-  #v(-2pt)
-  #text(size: 18pt, weight: "bold")[PDF/A & UA-1]
-  #v(-1pt)
-  #par(leading: 0.5em, text(size: 8.4pt, fill: rgb("#1e293b"))[
-    外缘渐隐透明投影无缝融入背景 \ 文字、公式、链接 100% 矢量保留
-  ])
-])
+  tint: rgb(255, 255, 255, 10%),
+  dark-edge-factor: 65%,
+  shapes: (
+    glass-rect(x: 102pt, y: 20pt, width: 184pt, height: 34pt, radius: 100%, inset: 0pt)[
+      #set text(size: 8.8pt, weight: "semibold", fill: white)
+      #grid(
+        columns: (auto, auto, auto),
+        column-gutter: 16pt,
+        align: horizon,
+        [◀],
+        [03 / 12 · Refraction],
+        [▶],
+      )
+    ],
+    glass-circle(x: 224pt, y: 20pt, radius: 17pt, inset: 0pt)[
+      #text(size: 11pt, weight: "bold", fill: white)[+]
+    ],
+  ),
+))

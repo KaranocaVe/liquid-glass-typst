@@ -1,75 +1,108 @@
-#import "@local/liquid-glass:0.1.0": glass-box, glass-group, glass-rect, glass-circle, liquid-glass, presets
+// Example 02: Floating Liquid Glass Controls & smin Morphing Toolbars inside `glass-box`
+// Demonstrates Apple's signature morphing toolbar + FAB fusion over JPEG photography (left)
+// and floating media/playback controls over a zero-asset Typst native linear gradient (right).
 
-#set page(width: 600pt, height: 320pt, margin: 18pt, fill: rgb("#0f172a"))
+#import "@local/liquid-glass:0.1.0": glass-box, glass-group, glass-rect, glass-circle, liquid-glass
+
+#set page(width: 600pt, height: 310pt, margin: 18pt, fill: rgb("#0f172a"))
 #set text(font: ("PingFang SC", "Helvetica Neue", "Libertinus Serif"), fill: rgb("#f8fafc"), size: 10pt)
 
-#align(center, text(size: 13pt, weight: "bold")[多形状 `smin` 液态融合 + 局部容器 `glass-box`（JPEG 与原生渐变背景）])
+#align(center, text(size: 12.5pt, weight: "bold")[悬浮功能层：`smin` 工具栏融合与原生渐变控件（`glass-box`）])
 #v(10pt)
 
 #grid(
   columns: (1fr, 1fr),
   gutter: 16pt,
-  // Left: glass-box with JPEG photo + 3-shape smin fusion
+  // Left: Morphing Tab Bar + Floating Action Button over JPEG photography
   [
     #glass-box(
       width: 100%,
-      height: 226pt,
-      radius: 12pt,
+      height: 222pt,
+      radius: 14pt,
       background: read("assets/prism-facade.jpg", encoding: none),
       fit: "cover",
     )[
-      #align(center + horizon, glass-group(
-        width: 245pt,
-        height: 170pt,
-        merge-rate: 0.06,
-        blur: 8,
+      // Content layer title directly on photo (top-left, crisp bare text)
+      #place(top + left, dx: 16pt, dy: 14pt)[
+        #text(size: 8pt, weight: "semibold", tracking: 0.1em, fill: rgb("#0f172a"))[GALLERY]
+        #v(-3pt)
+        #text(size: 16pt, weight: "bold", fill: rgb("#0f172a"))[Prism Facade]
+      ]
+      // Top-right compact floating counter pill
+      #place(top + right, dx: -14pt, dy: 14pt, liquid-glass(
+        radius: 100%,
+        inset: (x: 11pt, y: 5pt),
+        blur: 1,
+        dispersion: 9,
+      )[
+        #text(size: 8.2pt, weight: "semibold", fill: rgb("#0f172a"))[1 / 8]
+      ])
+      // Bottom floating morphing tab bar fused with circular action button via smin
+      #place(bottom + center, dy: -16pt, glass-group(
+        width: 236pt,
+        height: 44pt,
+        merge-rate: 0.036,
+        blur: 2,
         dispersion: 10,
         dark-edge-factor: 65%,
         shapes: (
-          glass-circle(x: 78pt, y: 88pt, radius: 52pt)[
-            #text(size: 13pt, weight: "bold", fill: white)[$s_"min"$]
+          glass-rect(x: 92pt, y: 22pt, width: 168pt, height: 36pt, radius: 100%, inset: 0pt)[
+            #set text(size: 8.6pt, weight: "semibold", fill: white)
+            #grid(columns: (auto, auto, auto), column-gutter: 14pt, [Photos], [Albums], [Map])
           ],
-          glass-rect(x: 158pt, y: 84pt, width: 136pt, height: 96pt, radius: 48%)[
-            #text(size: 11pt, weight: "bold", fill: white)[Liquid Fusion]
-          ],
-          glass-circle(x: 196pt, y: 142pt, radius: 24pt)[
-            #text(size: 8.5pt, weight: "bold", fill: white)[3×]
+          glass-circle(x: 204pt, y: 22pt, radius: 18pt, inset: 0pt)[
+            #text(size: 12pt, weight: "bold", fill: white)[+]
           ],
         ),
       ))
     ]
-    #v(4pt)
-    #align(center, text(size: 8.5pt, fill: rgb("#94a3b8"))[3 形状平滑并集融合（JPEG 背景 + `glass-box` 相对坐标自动对齐）])
+    #v(5pt)
+    #align(center, text(size: 8.4pt, fill: rgb("#94a3b8"))[底部悬浮导航胶囊 + `smin` 融合操作按钮（清透 `blur = 2`）])
   ],
-  // Right: glass-box with native Typst gradient.linear backdrop
+  // Right: Floating media playback controls + volume pill over Typst native linear gradient
   [
     #glass-box(
       width: 100%,
-      height: 226pt,
-      radius: 12pt,
+      height: 222pt,
+      radius: 14pt,
       background: gradient.linear(
-        rgb("#0ea5e9"),
+        rgb("#0284c7"),
         rgb("#6366f1"),
         rgb("#ec4899"),
         rgb("#f59e0b"),
         angle: 35deg,
       ),
     )[
-      #align(center + horizon, liquid-glass(
-        width: 195pt,
-        inset: 16pt,
-        preset: presets.dark-ios27,
-        radius: 36%,
-        blur: 14,
-        dispersion: 12,
-      )[
-        #set text(fill: white)
-        #text(size: 12pt, weight: "bold")[Typst 原生渐变背景]
-        #v(4pt)
-        #text(size: 8.8pt)[直接传入 `gradient.linear(...)`，零外部图片，WASM 自动复现渐变与折射色散。]
-      ])
+      // Content layer: album/track typography bare on gradient
+      #place(top + left, dx: 18pt, dy: 18pt)[
+        #text(size: 8pt, weight: "semibold", tracking: 0.1em, fill: rgb(255, 255, 255, 82%))[NOW PLAYING]
+        #v(-2pt)
+        #text(size: 17pt, weight: "bold", fill: white)[Refraction Suite]
+        #v(-2pt)
+        #text(size: 9pt, fill: rgb(255, 255, 255, 85%))[Typst Native Gradient · Zero External Assets]
+      ]
+      // Floating compact playback control cluster (3-shape smin transport bar)
+      #place(bottom + center, dy: -20pt, glass-group(
+        width: 210pt,
+        height: 46pt,
+        merge-rate: 0.032,
+        blur: 3,
+        dispersion: 11,
+        dark-edge-factor: 70%,
+        shapes: (
+          glass-circle(x: 34pt, y: 23pt, radius: 18pt, inset: 0pt)[
+            #text(size: 9.5pt, weight: "bold", fill: white)[◀◀]
+          ],
+          glass-rect(x: 105pt, y: 23pt, width: 76pt, height: 38pt, radius: 100%, inset: 0pt)[
+            #text(size: 11pt, weight: "bold", fill: white)[▶  Play]
+          ],
+          glass-circle(x: 176pt, y: 23pt, radius: 18pt, inset: 0pt)[
+            #text(size: 9.5pt, weight: "bold", fill: white)[▶▶]
+          ],
+        ),
+      ))
     ]
-    #v(4pt)
-    #align(center, text(size: 8.5pt, fill: rgb("#94a3b8"))[零外部素材：直接消费 Typst 原生 `gradient.linear`])
+    #v(5pt)
+    #align(center, text(size: 8.4pt, fill: rgb("#94a3b8"))[零图片素材：Typst 原生 `gradient.linear` 上的悬浮媒体控制条])
   ],
 )
