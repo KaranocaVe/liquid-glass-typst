@@ -10,7 +10,7 @@
 // Pass 1: typst compile --input lg-pass=bg examples/04-two-pass-text.typ examples/.lg-bg/page-{p}.png --ppi 144
 // Pass 2: typst compile --input lg-bg=".lg-bg/page-{p}.png" examples/04-two-pass-text.typ examples/04-two-pass-text.pdf
 
-#import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass, presets
+#import "@local/liquidglass:0.1.0": glass-canvas, liquid-glass, presets // x-release-please-version
 
 #set document(title: "Liquid Glass — 2-Pass Live Page Refraction")
 #set page(width: 480pt, height: 378pt, margin: (x: 26pt, top: 20pt, bottom: 16pt), fill: rgb("#fcfcfb"))

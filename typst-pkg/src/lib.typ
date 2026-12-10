@@ -1,4 +1,4 @@
-// Public entrypoint for `@local/liquid-glass:0.1.0` / `@preview/liquid-glass:0.1.0`.
+// Public entrypoint for the `liquidglass` Typst package.
 
 #import "state.typ": glass-canvas, glass-box
 #import "glass.typ": liquid-glass

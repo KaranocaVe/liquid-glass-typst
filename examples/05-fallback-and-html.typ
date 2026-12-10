@@ -3,7 +3,7 @@
 // native Typst `curve` G² continuous-curvature geometry (zero WASM calls). Under `--features html`,
 // controls emit native CSS `backdrop-filter` (`html-mode: "css"`) or `html.frame` SVG (`"image"`).
 
-#import "@local/liquid-glass:0.1.0": liquid-glass, presets
+#import "@local/liquidglass:0.1.0": liquid-glass, presets // x-release-please-version
 
 #set document(title: "Liquid Glass — Tier 3 Pure Vector & HTML Export")
 #set page(width: 480pt, height: 184pt, margin: 22pt, fill: rgb("#f5f5f7"))

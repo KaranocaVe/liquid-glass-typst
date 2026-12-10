@@ -6,7 +6,23 @@ Ported from the exact optical model of [`liquid-glass-studio`](https://github.co
 
 ![Liquid Glass Editorial Slide Showcase](docs/previews/01-slide-showcase.png)
 
-## Previews (Compiled directly by Typst 0.15.1)
+## Specimen Lookbook (6 Multi-Scene Plates)
+
+A 6-page 2K Retina (`960 × 540 pt @ 162 PPI`) lookbook compiled natively in Typst via 2-Pass refraction ([source](examples/specimen-lookbook/liquid-glass-specimen.typ) · [build script](examples/specimen-lookbook/build.sh)), illustrating six real publication genres where Liquid Glass physically belongs:
+
+| Plate 01 · Architectural Monograph (Daylight Photo) | Plate 02 · Silicon Die Brief (Macro + Optical Loupe) |
+| :---: | :---: |
+| ![Plate 01 — Architectural Monograph](docs/previews/specimen/01-architectural-monograph.jpg) | ![Plate 02 — Silicon Die Brief](docs/previews/specimen/02-silicon-die-brief.jpg) |
+
+| Plate 03 · Topographic Relief Atlas (Map Chrome) | Plate 04 · 2D Vortex Turbulence (CFD Field + Loupe) |
+| :---: | :---: |
+| ![Plate 03 — Topographic Relief Atlas](docs/previews/specimen/03-topographic-atlas.jpg) | ![Plate 04 — 2D Vortex Turbulence](docs/previews/specimen/04-vortex-turbulence.jpg) |
+
+| Plate 05 · Editorial Spread (Paper Copy + `#glass-box`) | Plate 06 · Kinetic Poster (100% Vector + `#glass-group`) |
+| :---: | :---: |
+| ![Plate 05 — Editorial Spread](docs/previews/specimen/05-editorial-spread.jpg) | ![Plate 06 — Kinetic Metaball Poster](docs/previews/specimen/06-optics-metaball-poster.png) |
+
+## Component Previews (Compiled directly by Typst 0.15.1)
 
 ![Polynomial smin Morphing Controls](docs/previews/02-smin-blob.png)
 
@@ -32,7 +48,15 @@ Ported from the exact optical model of [`liquid-glass-studio`](https://github.co
 
 ## Quick Start
 
-### Install Locally (`@local/liquid-glass:0.1.0`)
+### From Typst Universe (`@preview/liquidglass`)
+
+<!-- x-release-please-start-version -->
+```typst
+#import "@preview/liquidglass:0.1.0": glass-canvas, liquid-glass, presets
+```
+<!-- x-release-please-end -->
+
+### Install Locally for Development (`@local/liquidglass`)
 
 ```bash
 git clone https://github.com/KaranocaVe/liquid-glass-typst.git
@@ -40,12 +64,13 @@ cd liquid-glass-typst
 ./scripts/install-local.sh
 ```
 
-*(Requires Typst >= 0.13; tested on Typst 0.15.1. To rebuild the WASM binary from source, run `./scripts/build-wasm.sh` with `rustup target add wasm32-unknown-unknown`.)*
+*(Requires Typst >= 0.14; tested on Typst 0.15.1. To rebuild the WASM binary from source, run `./scripts/build-wasm.sh` with `rustup target add wasm32-unknown-unknown`.)*
 
 ### Basic Usage (Single-Pass)
 
+<!-- x-release-please-start-version -->
 ```typst
-#import "@local/liquid-glass:0.1.0": glass-canvas, liquid-glass, presets
+#import "@preview/liquidglass:0.1.0": glass-canvas, liquid-glass, presets
 
 #set page(width: 640pt, height: 360pt, margin: 0pt)
 #show: glass-canvas(
@@ -69,11 +94,13 @@ cd liquid-glass-typst
   ◀   03 / 12 · Refraction   ▶
 ])
 ```
+<!-- x-release-please-end -->
 
 ### Morphing Floating Toolbar (`#glass-group` + `smin`)
 
+<!-- x-release-please-start-version -->
 ```typst
-#import "@local/liquid-glass:0.1.0": glass-box, glass-group, glass-rect, glass-circle
+#import "@preview/liquidglass:0.1.0": glass-box, glass-group, glass-rect, glass-circle
 
 #glass-box(width: 296pt, height: 256pt, radius: 15pt, background: read("assets/burano-canal.jpg", encoding: none))[
   #place(bottom + center, dy: -22pt, glass-group(
@@ -86,6 +113,7 @@ cd liquid-glass-typst
   ))
 ]
 ```
+<!-- x-release-please-end -->
 
 ### Importing a `liquid-glass-studio` JSON Preset
 
@@ -113,8 +141,16 @@ typst compile --input lg-bg=".lg-bg/page-{p}.png" doc.typ doc.pdf
 
 - `crates/lg-core/` — Pure-Rust optical engine (`geometry`, `color`, `blur`, `backdrop`, `renderer`, `png_fast`) with unit tests (`cargo test`).
 - `crates/lg-wasm/` — Thin `wasm-minimal-protocol` plugin compiled to `wasm32-unknown-unknown`.
-- `typst-pkg/` — Self-contained Typst package (`typst.toml`, `src/*.typ`, `assets/liquid-glass.wasm`).
-- `examples/` — 5 runnable examples covering slides, `smin` fusion, presets, 2-pass live content refraction, and pure-vector/HTML export ([photography credits](examples/assets/CREDITS.md)).
+- `typst-pkg/` — Self-contained Typst package (`typst.toml`, `README.md`, `LICENSE`, `src/*.typ`, `assets/liquid-glass.wasm`).
+- `examples/` — 5 focused examples covering slides, `smin` fusion, presets, 2-pass live content refraction, and pure-vector/HTML export ([photography credits](examples/assets/CREDITS.md)), plus the 6-plate multi-scene [`examples/specimen-lookbook/`](examples/specimen-lookbook/liquid-glass-specimen.typ).
+- `.github/workflows/` — Continuous integration (`ci.yml`: Rust tests, WASM build, official `typst/package-check`, example compilation, Conventional Commit PR lint) and automated release + Typst Universe PR submission (`release.yml` powered by `release-please`).
+
+## Release & Typst Universe Automation
+
+This repository uses **Conventional Commits** (`feat:`, `fix:`, `perf:`, `docs:`, `ci:`, `chore:`) with [`release-please`](release-please-config.json):
+
+1. Every push to `main` lets `release-please` maintain a Release PR that bumps versions across `Cargo.toml`, `Cargo.lock`, `typst-pkg/typst.toml`, `typst-pkg/README.md`, `README.md`, `scripts/install-local.sh`, and `examples/`, and updates `CHANGELOG.md`.
+2. Merging the Release PR tags `vX.Y.Z`, publishes the GitHub Release, deterministically rebuilds `liquid-glass.wasm`, validates the package with `ghcr.io/typst/package-check`, attaches `liquidglass-X.Y.Z.tar.gz`, and automatically opens (or updates) the `liquidglass:X.Y.Z` PR against [`typst/packages`](https://github.com/typst/packages) (requires repository secret `TYPST_PACKAGES_TOKEN` — a classic GitHub PAT with `public_repo` scope).
 
 ## License
 

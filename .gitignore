@@ -1,7 +1,6 @@
 /target
-Cargo.lock
-examples/*.pdf
+examples/**/*.pdf
 examples/*.png
 examples/*.html
-examples/.lg-bg/
+examples/**/.lg-bg*/
 .DS_Store
