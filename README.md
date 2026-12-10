@@ -1,6 +1,6 @@
 # Liquid Glass for Typst
 
-High-fidelity Apple Liquid Glass optical renderer for **Typst** — 100% self-contained in a pure Rust WASM plugin (`~519 KB`), zero external CLI required, with print-ready **PDF/A-2b & PDF/UA-1** compatibility.
+High-fidelity Apple Liquid Glass optical renderer for **Typst** — 100% self-contained in a pure Rust WASM plugin (`~529 KB`), zero external CLI required, with print-ready **PDF/A-2b & PDF/UA-1** compatibility.
 
 Ported from the exact optical model of [`liquid-glass-studio`](https://github.com/iyinchao/liquid-glass-studio) (including a fix for the 45° medial-axis circular-arc antipodal SDF sign-flip bug).
 
@@ -20,7 +20,7 @@ Ported from the exact optical model of [`liquid-glass-studio`](https://github.co
 - **PDF Vector Crispness + Fast `wasmi` Execution**:
   - **Single-shape default (`edge: "vector"`)**: Renders optical refraction at 144 PPI (default, configurable via `ppi` or `--input lg-ppi=300`) and wraps it in a **filterless** PDF vector $G^2$ `<clipPath>` — razor-sharp edges at arbitrary zoom at 1/4 the pixel cost.
   - **Multi-shape fusion (`#glass-group`)**: Automatic smooth anti-aliased RGBA PNG output with far-field SDF culling.
-  - **`wasmi` optimizations**: `plugin.transition` single-decode backdrop snapshots (`PNG`, `JPEG`, `WebP`, plus Typst `gradient.linear`/`gradient.radial`, solid colors, and procedural patterns), cached SDF grids + 4-quadrant mirror symmetry, $O(1)/\text{px}$ 3-pass Kovesi sliding box blur (`PSNR = 55.9 dB` vs. exact Gaussian, `5.2×` faster), CIE LCH LUTs, and 0-zlib Stored-Block PNG output (re-compressed natively by Typst's `krilla`).
+  - **`wasmi` optimizations**: `plugin.transition` single-decode backdrop snapshots (`PNG`, `JPEG`, `WebP` with automatic ICC v2/v4 wide-gamut → sRGB conversion, plus Typst `gradient.linear`/`gradient.radial`, solid colors, and procedural patterns), cached SDF grids + 4-quadrant mirror symmetry, $O(1)/\text{px}$ 3-pass Kovesi sliding box blur (`PSNR = 55.9 dB` vs. exact Gaussian, `5.2×` faster), CIE LCH LUTs, and 0-zlib Stored-Block PNG output (re-compressed natively by Typst's `krilla`).
 - **Three-Tier Backdrop Architecture**:
   1. **Tier 1 (Single-pass, zero extra steps)**: Page-wide `#show: glass-canvas(...)` or scoped `#glass-box(...)` over images, Typst gradients, solid fills, or procedural patterns.
   2. **Tier 2 (Pure official Typst 2-Pass)**: Refract **arbitrary Typst paragraphs, math, tables, and CeTZ diagrams** behind floating glass using `--input lg-pass=bg` and `--input lg-bg=...` (no third-party CLI).

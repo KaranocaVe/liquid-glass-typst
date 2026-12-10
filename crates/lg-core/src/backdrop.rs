@@ -4,6 +4,7 @@
 use std::f32::consts::PI;
 use std::io::Cursor;
 
+use crate::color::IccToSrgb;
 use crate::params::BinReader;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -267,6 +268,7 @@ fn decode_image_bottom_up(bytes: &[u8]) -> Result<(u32, u32, Vec<f32>), String> 
         let mut decoder = png::Decoder::new(bytes);
         decoder.set_transformations(png::Transformations::EXPAND | png::Transformations::STRIP_16);
         let mut reader = decoder.read_info().map_err(|e| format!("png info: {e}"))?;
+        let icc = reader.info().icc_profile.as_deref().map(|b| b.to_vec());
         let mut buf = vec![0u8; reader.output_buffer_size()];
         let info = reader.next_frame(&mut buf).map_err(|e| format!("png frame: {e}"))?;
         let w = info.width as usize;
@@ -330,10 +332,16 @@ fn decode_image_bottom_up(bytes: &[u8]) -> Result<(u32, u32, Vec<f32>), String> 
             }
             other => return Err(format!("unsupported png color type: {other:?}")),
         }
+        if let Some(icc_bytes) = icc {
+            if let Some(conv) = IccToSrgb::from_bytes(&icc_bytes) {
+                conv.convert_rgb_in_place(&mut rgb);
+            }
+        }
         Ok((info.width, info.height, rgb))
     } else if bytes.starts_with(&[0xFF, 0xD8]) {
         let mut decoder = zune_jpeg::JpegDecoder::new(bytes);
         let pixels = decoder.decode().map_err(|e| format!("jpeg decode: {e:?}"))?;
+        let icc = decoder.icc_profile();
         let info = decoder.info().ok_or("jpeg missing header info")?;
         let w = info.width as usize;
         let h = info.height as usize;
@@ -356,12 +364,18 @@ fn decode_image_bottom_up(bytes: &[u8]) -> Result<(u32, u32, Vec<f32>), String> 
                 }
             }
         }
+        if let Some(icc_bytes) = icc {
+            if let Some(conv) = IccToSrgb::from_bytes(&icc_bytes) {
+                conv.convert_rgb_in_place(&mut rgb);
+            }
+        }
         Ok((info.width as u32, info.height as u32, rgb))
     } else if bytes.len() >= 12 && &bytes[0..4] == b"RIFF" && &bytes[8..12] == b"WEBP" {
         let mut decoder =
             image_webp::WebPDecoder::new(Cursor::new(bytes)).map_err(|e| format!("webp: {e}"))?;
         let (width, height) = decoder.dimensions();
         let has_alpha = decoder.has_alpha();
+        let icc = decoder.icc_profile().ok().flatten();
         let out_size = decoder.output_buffer_size().ok_or("webp size overflow")?;
         let mut raw = vec![0u8; out_size];
         decoder.read_image(&mut raw).map_err(|e| format!("webp read: {e}"))?;
@@ -391,6 +405,11 @@ fn decode_image_bottom_up(bytes: &[u8]) -> Result<(u32, u32, Vec<f32>), String> 
                     rgb[di + 1] = raw[si + 1] as f32 * (1.0 / 255.0);
                     rgb[di + 2] = raw[si + 2] as f32 * (1.0 / 255.0);
                 }
+            }
+        }
+        if let Some(icc_bytes) = icc {
+            if let Some(conv) = IccToSrgb::from_bytes(&icc_bytes) {
+                conv.convert_rgb_in_place(&mut rgb);
             }
         }
         Ok((width, height, rgb))

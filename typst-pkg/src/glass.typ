@@ -174,11 +174,13 @@
 #let compute-roi-pad(style) = {
   let sdx = calc.abs(to-pt(style.shadow-offset.at(0)))
   let sdy = calc.abs(to-pt(style.shadow-offset.at(1)))
-  let base = calc.max(
-    float(style.blur) * 0.6,
-    calc.max(float(style.shadow-expand) * 1.65, float(style.ref-thickness)),
-  )
-  calc.max(18.0, base + calc.max(sdx, sdy))
+  let sh-pad = if to-unit(style.shadow-factor) > 0.001 {
+    float(style.shadow-expand) * 2.0 + calc.max(sdx, sdy)
+  } else {
+    0.0
+  }
+  let base = calc.max(float(style.blur) * 0.6, float(style.ref-thickness))
+  calc.max(20.0, calc.max(base, sh-pad))
 }
 
 /// Primary Liquid Glass card / pill / lens component.

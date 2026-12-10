@@ -5,7 +5,7 @@
   radius: 50%,
   smoothing: 100%,
   merge-rate: 0.05,
-  blur: 12,
+  blur: 1,
   blur-edge: true,
   ref-thickness: 20.0,
   ref-distance: 0.05,
