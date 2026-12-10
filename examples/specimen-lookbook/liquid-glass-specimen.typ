@@ -1,7 +1,7 @@
 // =============================================================================
 // Liquid Glass for Typst — Multi-Scene Specimen Lookbook (6 Exhibition Plates)
 //
-// Demonstrates the true physical & editorial domain of `@local/liquid-glass:0.1.0`:
+// Demonstrates the true physical & editorial domain of `@local/liquidglass:0.1.0`: // x-release-please-version
 //   Plate 01 — Architectural Fine-Art Monograph Cover (Daylight Photography)
 //   Plate 02 — Silicon Processor Die Shot Brief (Macro Microscopy + Optical Loupe)
 //   Plate 03 — Cartographic Topographic Relief Atlas (Apple Maps Floating Chrome)
@@ -13,7 +13,7 @@
 //   ./build.sh
 // =============================================================================
 
-#import "@local/liquid-glass:0.1.0": glass-canvas, glass-box, liquid-glass, glass-group, glass-rect, glass-circle
+#import "@local/liquidglass:0.1.0": glass-canvas, glass-box, liquid-glass, glass-group, glass-rect, glass-circle // x-release-please-version
 
 #let W = 960pt
 #let H = 540pt
@@ -355,22 +355,22 @@
   )[NORTHERN BASIN])
 
   // ── LAYER 1: Authentic Apple Maps iOS 26 Floating Liquid Glass Controls! ──
-  // Top-left Search & Coordinates Pill refracting NW alpine elevation contours
+  // Top-left Search & Coordinates Pill refracting NW alpine contours & bay edge (adaptive light frost)
   #place(top + left, dx: 34pt, dy: 30pt, pill-light(
     inset: (x: 17pt, y: 11pt),
-    blur: 4,
+    blur: 6,
     ref-thickness: 13.0,
     ref-distance: 0.046,
-    tint: rgb(255, 255, 255, 28%),
+    tint: rgb(255, 255, 255, 48%),
   )[
     #set text(top-edge: "bounds", bottom-edge: "bounds")
-    #box(baseline: 0.4pt, circle(radius: 4.2pt, fill: none, stroke: 1.6pt + rgb("1C2430")))
+    #box(baseline: 0.4pt, circle(radius: 4.2pt, fill: none, stroke: 1.6pt + rgb("141B24")))
     #h(9pt)
-    #text(fill: rgb("171E28"), size: 12.5pt, weight: "semibold")[Caldera Ridge Atlas]
+    #text(fill: rgb("121820"), size: 12.5pt, weight: "semibold")[Caldera Ridge Atlas]
     #h(12pt)
-    #text(fill: rgb(23, 30, 40, 26%), size: 11pt)[|]
+    #text(fill: rgb(18, 24, 32, 28%), size: 11pt)[|]
     #h(12pt)
-    #text(fill: rgb("435060"), size: 10.5pt, font: font-mono, weight: "medium")[35°21'N  138°43'E]
+    #text(fill: rgb("283444"), size: 10.5pt, font: font-mono, weight: "semibold")[35°21'N  138°43'E]
   ])
 
   // Top-right Vertical Map Tool Stack (3 separate circular Liquid Glass controls!)
@@ -504,7 +504,7 @@
     tint: rgb(8, 18, 42, 24%),
   )[
     #set text(top-edge: "bounds", bottom-edge: "bounds")
-    #text(fill: rgb("BDE8FF"), size: 10pt, font: font-mono)[E_k = 1.48 J/kg   ·   Δt = 2.0 ms   ·   ψ Iso-Streamlines]
+    #text(fill: rgb("BDE8FF"), size: 10pt, font: font-mono)[E#sub[k] = 1.48 J/kg   ·   Δt = 2.0 ms   ·   ψ Iso-Streamlines]
   ])
 
   // Bottom-right Floating Spectral Colorbar HUD Dock
@@ -578,37 +578,37 @@
     background: read("assets/scene5_burano.jpg", encoding: none),
     fit: "cover",
   )[
-    // Top-right floating circular focal-length lens badge
-    #place(top + right, dx: -18pt, dy: 18pt, circle-btn(
-      size: 42pt, dark: false, blur: 3, tint: rgb(255, 255, 255, 24%),
+    // Top-left floating circular focal-length badge over vivid magenta/terracotta roofline!
+    #place(top + left, dx: 20pt, dy: 116pt, circle-btn(
+      size: 44pt, dark: true, blur: 3, tint: rgb(16, 20, 28, 22%),
     )[
       #set text(top-edge: "bounds", bottom-edge: "bounds")
-      #text(fill: rgb("181C22"), size: 11pt, weight: "bold", font: font-mono)[45]
+      #text(fill: white, size: 10.5pt, weight: "bold", font: font-mono)[45mm]
     ])
 
-    // Bottom floating Caption & Swatch Bar directly over colorful facades & canal ripples!
-    #place(bottom + center, dy: -18pt, pill-light(
+    // Bottom floating Dark-Glass Caption & Swatch Bar directly over canal water & boat reflections!
+    #place(bottom + center, dy: -18pt, pill-dark(
       inset: (x: 18pt, y: 11pt),
-      blur: 4,
+      blur: 5,
       ref-thickness: 14.0,
       ref-distance: 0.048,
       dispersion: 10.0,
-      tint: rgb(255, 255, 255, 22%),
+      tint: rgb(14, 22, 28, 34%),
     )[
       #set text(top-edge: "bounds", bottom-edge: "bounds")
-      #text(fill: rgb("14181F"), size: 11pt, weight: "bold", tracking: 0.4pt)[BURANO CANAL]
+      #text(fill: white, size: 11pt, weight: "bold", tracking: 0.4pt)[BURANO CANAL]
       #h(10pt)
-      #text(fill: rgb(20, 24, 31, 30%), size: 11pt)[|]
+      #text(fill: rgb(255, 255, 255, 32%), size: 11pt)[|]
       #h(10pt)
-      #text(fill: rgb("333D4B"), size: 10pt, font: font-mono)[45°29'N  12°25'E]
+      #text(fill: rgb("D6E4EE"), size: 10pt, font: font-mono)[45°29'N  12°25'E]
       #h(16pt)
-      #box(baseline: 0.8pt, circle(radius: 4.5pt, fill: rgb("114E96"), stroke: 0.8pt + white))
+      #box(baseline: 0.8pt, circle(radius: 4.5pt, fill: rgb("114E96"), stroke: 0.9pt + white))
       #h(5pt)
-      #box(baseline: 0.8pt, circle(radius: 4.5pt, fill: rgb("D36B9E"), stroke: 0.8pt + white))
+      #box(baseline: 0.8pt, circle(radius: 4.5pt, fill: rgb("D36B9E"), stroke: 0.9pt + white))
       #h(5pt)
-      #box(baseline: 0.8pt, circle(radius: 4.5pt, fill: rgb("D69224"), stroke: 0.8pt + white))
+      #box(baseline: 0.8pt, circle(radius: 4.5pt, fill: rgb("D69224"), stroke: 0.9pt + white))
       #h(5pt)
-      #box(baseline: 0.8pt, circle(radius: 4.5pt, fill: rgb("2293B8"), stroke: 0.8pt + white))
+      #box(baseline: 0.8pt, circle(radius: 4.5pt, fill: rgb("2293B8"), stroke: 0.9pt + white))
     ])
   ])
 ]
@@ -693,14 +693,18 @@
   // Bottom exhibition colophon + floating edition pill
   #place(bottom + left, dx: 44pt, dy: -30pt, text(
     fill: rgb("181E28"), size: 10pt, weight: "semibold", font: font-mono, tracking: 0.8pt,
-  )[100% PURE TYPST VECTOR SUBSTRATE  ·  @LOCAL/LIQUID-GLASS:0.1.0])
+  )[100% PURE TYPST VECTOR SUBSTRATE  ·  \@LOCAL/LIQUID-GLASS:0.1.0])
 
-  #place(bottom + right, dx: -44pt, dy: -22pt, pill-light(
-    inset: (x: 15pt, y: 8.5pt),
-    blur: 3,
-    tint: rgb(255, 255, 255, 28%),
+  // Straddling the sweeping violet & gold diagonal bands at bottom-right so even the edition pill refracts vivid chroma!
+  #place(bottom + left, dx: 598pt, dy: -22pt, pill-light(
+    inset: (x: 16pt, y: 8.5pt),
+    blur: 4,
+    ref-thickness: 12.0,
+    ref-distance: 0.046,
+    dispersion: 10.0,
+    tint: rgb(255, 255, 255, 42%),
   )[
     #set text(top-edge: "bounds", bottom-edge: "bounds")
-    #text(fill: rgb("141820"), size: 10pt, weight: "bold", font: font-mono)[EDITION 01  ·  06 / 06]
+    #text(fill: rgb("10151E"), size: 10pt, weight: "bold", font: font-mono)[EDITION 01  ·  06 / 06]
   ])
 ]
