@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/KaranocaVe/liquid-glass-typst/compare/v0.1.0...v0.1.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **package:** rename Typst package to liquilens ([f04e3ad](https://github.com/KaranocaVe/liquid-glass-typst/commit/f04e3add7d1ee54c6c71e1911ed85cd151a10829))
+
 ## 0.1.0 (2026-12-10)
 
 
