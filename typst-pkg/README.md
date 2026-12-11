@@ -28,7 +28,7 @@ Following Apple's Liquid Glass design hierarchy, keep body paragraphs, math, and
 
 <!-- x-release-please-start-version -->
 ```typst
-#import "@preview/liquilens:0.1.0": glass-canvas, liquid-glass, presets
+#import "@preview/liquilens:0.1.1": glass-canvas, liquid-glass, presets
 
 #set page(width: 640pt, height: 360pt, margin: 0pt)
 #show: glass-canvas(
@@ -58,7 +58,7 @@ Following Apple's Liquid Glass design hierarchy, keep body paragraphs, math, and
 
 <!-- x-release-please-start-version -->
 ```typst
-#import "@preview/liquilens:0.1.0": glass-box, glass-group, glass-rect, glass-circle
+#import "@preview/liquilens:0.1.1": glass-box, glass-group, glass-rect, glass-circle
 
 #glass-box(
   width: 296pt,
@@ -88,7 +88,7 @@ Following Apple's Liquid Glass design hierarchy, keep body paragraphs, math, and
 
 <!-- x-release-please-start-version -->
 ```typst
-#import "@preview/liquilens:0.1.0": liquid-glass
+#import "@preview/liquilens:0.1.1": liquid-glass
 
 #let studio-preset = json("liquid-glass-preset.json")
 #liquid-glass(preset: studio-preset)[Styled directly from Liquid Glass Studio]
@@ -101,7 +101,7 @@ To refract arbitrary Typst paragraphs, equations, tables, and vector diagrams be
 
 <!-- x-release-please-start-version -->
 ```typst
-#import "@preview/liquilens:0.1.0": glass-canvas, liquid-glass
+#import "@preview/liquilens:0.1.1": glass-canvas, liquid-glass
 
 #show: glass-canvas(ppi: 144, loader: p => read(p, encoding: none))
 ```
@@ -135,10 +135,10 @@ Full Rust source (`crates/lg-core`, `crates/lg-wasm`), pinned `Cargo.lock`, unit
 MIT
 
 <!-- x-release-please-start-version -->
-[plate-01]: https://raw.githubusercontent.com/KaranocaVe/liquid-glass-typst/v0.1.0/docs/previews/specimen/01-architectural-monograph.jpg
-[plate-02]: https://raw.githubusercontent.com/KaranocaVe/liquid-glass-typst/v0.1.0/docs/previews/specimen/02-silicon-die-brief.jpg
-[plate-03]: https://raw.githubusercontent.com/KaranocaVe/liquid-glass-typst/v0.1.0/docs/previews/specimen/03-topographic-atlas.jpg
-[plate-04]: https://raw.githubusercontent.com/KaranocaVe/liquid-glass-typst/v0.1.0/docs/previews/specimen/04-vortex-turbulence.jpg
-[plate-05]: https://raw.githubusercontent.com/KaranocaVe/liquid-glass-typst/v0.1.0/docs/previews/specimen/05-editorial-spread.jpg
-[plate-06]: https://raw.githubusercontent.com/KaranocaVe/liquid-glass-typst/v0.1.0/docs/previews/specimen/06-optics-metaball-poster.png
+[plate-01]: https://raw.githubusercontent.com/KaranocaVe/liquid-glass-typst/v0.1.1/docs/previews/specimen/01-architectural-monograph.jpg
+[plate-02]: https://raw.githubusercontent.com/KaranocaVe/liquid-glass-typst/v0.1.1/docs/previews/specimen/02-silicon-die-brief.jpg
+[plate-03]: https://raw.githubusercontent.com/KaranocaVe/liquid-glass-typst/v0.1.1/docs/previews/specimen/03-topographic-atlas.jpg
+[plate-04]: https://raw.githubusercontent.com/KaranocaVe/liquid-glass-typst/v0.1.1/docs/previews/specimen/04-vortex-turbulence.jpg
+[plate-05]: https://raw.githubusercontent.com/KaranocaVe/liquid-glass-typst/v0.1.1/docs/previews/specimen/05-editorial-spread.jpg
+[plate-06]: https://raw.githubusercontent.com/KaranocaVe/liquid-glass-typst/v0.1.1/docs/previews/specimen/06-optics-metaball-poster.png
 <!-- x-release-please-end -->

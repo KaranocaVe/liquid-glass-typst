@@ -2,7 +2,7 @@
 // Renders four presets (including a direct `liquid-glass-studio` JSON export) over the
 // exact same high-contrast photographic crop inside clean gallery specimen cards.
 
-#import "@local/liquilens:0.1.0": glass-box, liquid-glass, presets // x-release-please-version
+#import "@local/liquilens:0.1.1": glass-box, liquid-glass, presets // x-release-please-version
 
 #set document(title: "Liquid Glass — Optical Preset Specimen")
 #set page(width: 640pt, height: 442pt, margin: 18pt, fill: rgb("#f5f5f7"))

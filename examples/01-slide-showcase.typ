@@ -3,7 +3,7 @@
 // - Functional Layer: Floating top navigation pill, circular share button, optical dome loupe,
 //   and floating bottom Keynote transport dock + separated `+` action button.
 
-#import "@local/liquilens:0.1.0": glass-canvas, liquid-glass, presets // x-release-please-version
+#import "@local/liquilens:0.1.1": glass-canvas, liquid-glass, presets // x-release-please-version
 
 #set document(title: "Liquid Glass for Typst — Editorial Slide Showcase")
 #set page(width: 640pt, height: 360pt, margin: 0pt)

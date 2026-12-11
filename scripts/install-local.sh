@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PKG_SRC="$ROOT_DIR/typst-pkg"
 PKG_NAME="liquilens"
-PKG_VER="0.1.0" # x-release-please-version
+PKG_VER="0.1.1" # x-release-please-version
 
 if [[ "$(uname -s)" == "Darwin" ]]; then
   DATA_DIR="${XDG_DATA_HOME:-$HOME/Library/Application Support}"

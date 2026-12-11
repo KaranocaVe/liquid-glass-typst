@@ -52,7 +52,7 @@ A 6-page 2K Retina (`960 × 540 pt @ 162 PPI`) lookbook compiled natively in Typ
 
 <!-- x-release-please-start-version -->
 ```typst
-#import "@preview/liquilens:0.1.0": glass-canvas, liquid-glass, presets
+#import "@preview/liquilens:0.1.1": glass-canvas, liquid-glass, presets
 ```
 <!-- x-release-please-end -->
 
@@ -70,7 +70,7 @@ cd liquid-glass-typst
 
 <!-- x-release-please-start-version -->
 ```typst
-#import "@preview/liquilens:0.1.0": glass-canvas, liquid-glass, presets
+#import "@preview/liquilens:0.1.1": glass-canvas, liquid-glass, presets
 
 #set page(width: 640pt, height: 360pt, margin: 0pt)
 #show: glass-canvas(
@@ -100,7 +100,7 @@ cd liquid-glass-typst
 
 <!-- x-release-please-start-version -->
 ```typst
-#import "@preview/liquilens:0.1.0": glass-box, glass-group, glass-rect, glass-circle
+#import "@preview/liquilens:0.1.1": glass-box, glass-group, glass-rect, glass-circle
 
 #glass-box(width: 296pt, height: 256pt, radius: 15pt, background: read("assets/burano-canal.jpg", encoding: none))[
   #place(bottom + center, dy: -22pt, glass-group(
