@@ -94,8 +94,8 @@ jobs:
         run: |
           PKG_NAME="$(sed -n 's/^name *= *"\([^"]*\)"/\1/p' typst-pkg/typst.toml | head -n1)"
           PKG_VERSION="$(sed -n 's/^version *= *"\([^"]*\)"/\1/p' typst-pkg/typst.toml | head -n1)"
-          if [ "$PKG_NAME" != "liquidglass" ]; then
-            echo "::error::Expected package name 'liquidglass', got '${PKG_NAME}'"
+          if [ "$PKG_NAME" != "liquilens" ]; then
+            echo "::error::Expected package name 'liquilens', got '${PKG_NAME}'"
             exit 1
           fi
           if [ -n "$TARGET_VERSION" ] && [ "$PKG_VERSION" != "$TARGET_VERSION" ]; then
@@ -144,8 +144,8 @@ jobs:
       - name: Upload verified bundle artifact
         uses: actions/upload-artifact@v7
         with:
-          name: liquidglass-${{ steps.manifest.outputs.version }}
-          path: dist/liquidglass-${{ steps.manifest.outputs.version }}.tar.gz
+          name: liquilens-${{ steps.manifest.outputs.version }}
+          path: dist/liquilens-${{ steps.manifest.outputs.version }}.tar.gz
 
       - name: Attach verified bundle to GitHub Release (if release exists)
         env:
@@ -241,12 +241,12 @@ jobs:
           - [x] a new package
           - [ ] an update for a package
 
-          Description: `liquidglass` renders refractive Apple Liquid Glass optical surfaces and morphing lenses in pure Typst via a self-contained Rust WASM plugin (G² continuous corners, Snell bevel refraction, chromatic dispersion, CIE LCH Fresnel & directional glare, polynomial `smin` shape fusion, `liquid-glass-studio` JSON preset import, and PDF/A-2b + PDF/UA-1 compliance). Source repository and reproducible WASM build scripts: https://github.com/__SOURCE_REPO__ (release `__TAG__`).
+          Description: `liquilens` renders refractive Apple Liquid Glass optical surfaces and morphing lenses in pure Typst via a self-contained Rust WASM plugin (G² continuous corners, Snell bevel refraction, chromatic dispersion, CIE LCH Fresnel & directional glare, polynomial `smin` shape fusion, `liquid-glass-studio` JSON preset import, and PDF/A-2b + PDF/UA-1 compliance). Source repository and reproducible WASM build scripts: https://github.com/__SOURCE_REPO__ (release `__TAG__`).
 
           I have read and followed the submission guidelines and, in particular, I
           - [x] selected [a name](https://github.com/typst/packages/blob/main/docs/manifest.md#naming-rules) that isn't the most obvious or canonical name for what the package does
             - Explanation:
-              - The name `liquidglass` is a stylized compound neologism blending "liquid" and "glass" to evoke refractive fluid-optics surfaces and morphing lenses, rather than a generic/canonical descriptor such as `blur`, `refraction`, `shader`, or `ui`.
+              - `liquilens` combines liquid and lens into a distinctive name for refractive optical surfaces and morphing lenses, without claiming the canonical name of the Liquid Glass visual effect.
           - [x] added a [`typst.toml`](https://github.com/typst/packages/blob/main/docs/manifest.md#package-metadata) file with all required keys
           - [x] added a [`README.md`](https://github.com/typst/packages/blob/main/docs/documentation.md) with documentation for my package
           - [x] have chosen [a license](https://github.com/typst/packages/blob/main/docs/licensing.md) and added a `LICENSE` file or linked one in my `README.md`
@@ -260,7 +260,7 @@ jobs:
           - [ ] a new package
           - [x] an update for a package
 
-          Description: Update `liquidglass` to `__PKG_VERSION__` (https://github.com/__SOURCE_REPO__/releases/tag/__TAG__).
+          Description: Update `liquilens` to `__PKG_VERSION__` (https://github.com/__SOURCE_REPO__/releases/tag/__TAG__).
           PR_EOF
             sed -i "s|__PKG_VERSION__|${PKG_VERSION}|g; s|__SOURCE_REPO__|${SOURCE_REPO}|g; s|__TAG__|${TAG}|g" "$PR_BODY_FILE"
             if [ -n "$RELEASE_BODY" ]; then

@@ -48,15 +48,15 @@ A 6-page 2K Retina (`960 × 540 pt @ 162 PPI`) lookbook compiled natively in Typ
 
 ## Quick Start
 
-### From Typst Universe (`@preview/liquidglass`)
+### From Typst Universe (`@preview/liquilens`)
 
 <!-- x-release-please-start-version -->
 ```typst
-#import "@preview/liquidglass:0.1.0": glass-canvas, liquid-glass, presets
+#import "@preview/liquilens:0.1.0": glass-canvas, liquid-glass, presets
 ```
 <!-- x-release-please-end -->
 
-### Install Locally for Development (`@local/liquidglass`)
+### Install Locally for Development (`@local/liquilens`)
 
 ```bash
 git clone https://github.com/KaranocaVe/liquid-glass-typst.git
@@ -70,7 +70,7 @@ cd liquid-glass-typst
 
 <!-- x-release-please-start-version -->
 ```typst
-#import "@preview/liquidglass:0.1.0": glass-canvas, liquid-glass, presets
+#import "@preview/liquilens:0.1.0": glass-canvas, liquid-glass, presets
 
 #set page(width: 640pt, height: 360pt, margin: 0pt)
 #show: glass-canvas(
@@ -100,7 +100,7 @@ cd liquid-glass-typst
 
 <!-- x-release-please-start-version -->
 ```typst
-#import "@preview/liquidglass:0.1.0": glass-box, glass-group, glass-rect, glass-circle
+#import "@preview/liquilens:0.1.0": glass-box, glass-group, glass-rect, glass-circle
 
 #glass-box(width: 296pt, height: 256pt, radius: 15pt, background: read("assets/burano-canal.jpg", encoding: none))[
   #place(bottom + center, dy: -22pt, glass-group(
@@ -150,7 +150,7 @@ typst compile --input lg-bg=".lg-bg/page-{p}.png" doc.typ doc.pdf
 This repository uses **Conventional Commits** (`feat:`, `fix:`, `perf:`, `docs:`, `ci:`, `chore:`) with [`release-please`](release-please-config.json):
 
 1. Every push to `main` lets `release-please` maintain a Release PR that bumps versions across `Cargo.toml`, `Cargo.lock`, `typst-pkg/typst.toml`, `typst-pkg/README.md`, `README.md`, `scripts/install-local.sh`, and `examples/`, and updates `CHANGELOG.md`.
-2. Merging the Release PR tags `vX.Y.Z`, publishes the GitHub Release, deterministically rebuilds `liquid-glass.wasm`, validates the package with `ghcr.io/typst/package-check`, attaches `liquidglass-X.Y.Z.tar.gz`, and automatically opens (or updates) the `liquidglass:X.Y.Z` PR against [`typst/packages`](https://github.com/typst/packages) (requires repository secret `TYPST_PACKAGES_TOKEN` — a classic GitHub PAT with `public_repo` scope).
+2. Merging the Release PR tags `vX.Y.Z`, publishes the GitHub Release, deterministically rebuilds `liquid-glass.wasm`, validates the package with `ghcr.io/typst/package-check`, attaches `liquilens-X.Y.Z.tar.gz`, and automatically opens (or updates) the `liquilens:X.Y.Z` PR against [`typst/packages`](https://github.com/typst/packages) (requires repository secret `TYPST_PACKAGES_TOKEN` — a classic GitHub PAT with `public_repo` scope).
 
 ## License
 

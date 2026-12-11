@@ -1,7 +1,7 @@
 // =============================================================================
 // Liquid Glass for Typst — Multi-Scene Specimen Lookbook (6 Exhibition Plates)
 //
-// Demonstrates the true physical & editorial domain of `@local/liquidglass:0.1.0`: // x-release-please-version
+// Demonstrates the true physical & editorial domain of `@local/liquilens:0.1.0`: // x-release-please-version
 //   Plate 01 — Architectural Fine-Art Monograph Cover (Daylight Photography)
 //   Plate 02 — Silicon Processor Die Shot Brief (Macro Microscopy + Optical Loupe)
 //   Plate 03 — Cartographic Topographic Relief Atlas (Apple Maps Floating Chrome)
@@ -13,7 +13,7 @@
 //   ./build.sh
 // =============================================================================
 
-#import "@local/liquidglass:0.1.0": glass-canvas, glass-box, liquid-glass, glass-group, glass-rect, glass-circle // x-release-please-version
+#import "@local/liquilens:0.1.0": glass-canvas, glass-box, liquid-glass, glass-group, glass-rect, glass-circle // x-release-please-version
 
 #let W = 960pt
 #let H = 540pt
